@@ -1,0 +1,21 @@
+using BancoApi.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+app.UseSwagger();
+app.UseSwaggerUI();
+
+app.MapControllers();
+
+app.MapGet("/health", () => "ok");
+app.MapGet("/", () => Results.Redirect("/swagger"));
+
+app.MapFallback(() => Results.Text("fallback reached", "text/plain"));
+
+app.Run();

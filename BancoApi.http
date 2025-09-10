@@ -1,0 +1,31 @@
+### Obtener todas las cuentas
+GET https://localhost:7277/api/cuentas
+Accept: application/json
+
+###
+
+### Obtener una cuenta específica
+GET https://localhost:7277/api/cuentas/1234567890
+Accept: application/json
+
+###
+
+### Depositar dinero
+POST https://localhost:7277/api/cuentas/depositar
+Content-Type: application/json
+
+{
+  "numeroCuenta": "1234567890",
+  "monto": 150
+}
+
+###
+
+### Retirar dinero
+POST https://localhost:7277/api/cuentas/retirar
+Content-Type: application/json
+
+{
+  "numeroCuenta": "1234567890",
+  "monto": 50
+}
